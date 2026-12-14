@@ -1,12 +1,35 @@
 [gd_scene format=3 uid="uid://bcw1nijkj0ucu"]
 
-[ext_resource type="Texture2D" uid="uid://biu8a0o1ca2vx" path="res://icon.svg" id="1_yp3w7"]
-[ext_resource type="Script" uid="uid://2uge2gqngcxu" path="res://gd_example.gd" id="2_g5qv5"]
+[sub_resource type="Curve3D" id="Curve3D_0ftet"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
 
-[node name="GDExample" type="GDExample" unique_id=1837760586]
-position = Vector2(4.1253014, 0.49033856)
-texture = ExtResource("1_yp3w7")
-centered = false
-script = ExtResource("2_g5qv5")
+[sub_resource type="Curve3D" id="Curve3D_yp3w7"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 5),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
 
-[connection signal="position_changed" from="." to="." method="_on_Sprite2D_position_changed"]
+[sub_resource type="Curve3D" id="Curve3D_g5qv5"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, -5, 0, 1),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[node name="Node3D" type="Node3D" unique_id=200094238]
+
+[node name="TrafficNetwork" type="TrafficNetwork" parent="." unique_id=2110815112]
+
+[node name="TrafficLane" type="TrafficLane" parent="TrafficNetwork" unique_id=797869183]
+curve = SubResource("Curve3D_0ftet")
+
+[node name="TrafficLane2" type="TrafficLane" parent="TrafficNetwork" unique_id=1744719540]
+curve = SubResource("Curve3D_yp3w7")
+
+[node name="TrafficLane3" type="TrafficLane" parent="TrafficNetwork" unique_id=1222909319]
+curve = SubResource("Curve3D_g5qv5")
