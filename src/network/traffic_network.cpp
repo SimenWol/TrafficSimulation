@@ -12,6 +12,7 @@
 #include <godot_cpp/classes/standard_material3d.hpp>
 
 #include "traffic_lane.h"
+#include "traffic_intersection.h"
 
 namespace godot
 {
@@ -54,17 +55,18 @@ void TrafficNetwork::_ready()
     bake();
 }
 
-void TrafficNetwork::collect_lanes(Node* p_node, std::vector<TrafficLane*>& r_out) const
+template<class T>
+void TrafficNetwork::collect_nodes(Node* p_node, std::vector<T*>& r_out) const
 {
     for (int i = 0; i < p_node->get_child_count(); i++)
     {
         Node* child = p_node->get_child(i);
-        if (TrafficLane* lane = Object::cast_to<TrafficLane>(child))
+        if (T* t = Object::cast_to<T>(child))
         {
-            r_out.push_back(lane);
+            r_out.push_back(t);
         }
 
-        collect_lanes(child, r_out); // lanes can be nested under Road/Intersection groups
+        collect_nodes<T>(child, r_out);
     }
 }
 
@@ -73,7 +75,7 @@ void TrafficNetwork::bake()
     network.clear();
 
     std::vector<TrafficLane*> lane_nodes;
-    collect_lanes(this, lane_nodes);
+    collect_nodes<TrafficLane>(this, lane_nodes);
 
     for (TrafficLane* node : lane_nodes)
     {
@@ -102,18 +104,25 @@ void TrafficNetwork::bake()
             lane.points.push_back(xf.xform(curve->sample_baked(offset)));
         }
 
-        // Cumulative length measured in world space
-        lane.cum_length.resize(lane.points.size());
-        lane.cum_length[0] = 0.0f;
-        for (size_t i = 1; i < lane.points.size(); i++)
-        {
-            lane.cum_length[i] = lane.cum_length[i - 1] + lane.points[i].distance_to(lane.points[i - 1]);
-        }
-        lane.length = lane.cum_length.back();
+        lane.turn_mask = (uint8_t)node->get_turn_mask();
+        lane.rebuild_lengths();
+        
         network.lanes.push_back(std::move(lane));
     }
 
     network.link_by_proximity(link_tolerance);
+
+    std::vector<TrafficIntersection*> isect_nodes;
+    collect_nodes<TrafficIntersection>(this, isect_nodes);
+    for (TrafficIntersection* n : isect_nodes)
+    {
+        IntersectionParams params;
+        params.center = n->get_global_position();
+        params.radius = n->get_radius();
+        params.straight_angle_deg = n->get_straight_angle_deg();
+        params.allow_u_turns = n->get_allow_u_turns();
+        network.generate_intersection(params, sample_spacing);
+    }
 
     size_t links = 0;
     for (const Lane& l : network.lanes)

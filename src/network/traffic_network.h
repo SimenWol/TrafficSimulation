@@ -24,7 +24,9 @@ class TrafficNetwork : public Node3D
     float debug_arrow_spacing = 6.0f;
     
     void rebuild_debug_mesh();
-    void collect_lanes(Node* p_node, std::vector<TrafficLane*>& r_out) const;
+
+    template<class T>
+    void collect_nodes(Node* p_node, std::vector<T*>& r_out) const;
 
 protected:
     static void _bind_methods();

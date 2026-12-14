@@ -13,6 +13,7 @@ class TrafficLane : public Path3D
     float lane_width = 3.5f;
 
     bool is_connector = false;
+    int turn_mask = 7;
 
 protected:
     static void _bind_methods();
@@ -26,6 +27,9 @@ public:
 
     inline void set_is_connector(bool p_value) { is_connector = p_value; }
     inline bool get_is_connector() const { return is_connector; }
+
+    inline void set_turn_mask(int p_value) { turn_mask = p_value; }
+    inline int get_turn_mask() const { return turn_mask; }
 };
 
 } // namespace godot

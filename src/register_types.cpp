@@ -3,6 +3,7 @@
 #include "gdexample.h"
 #include "network/traffic_lane.h"
 #include "network/traffic_network.h"
+#include "network/traffic_intersection.h"
 
 #include <gdextension_interface.h>
 #include <godot_cpp/core/defs.hpp>
@@ -17,6 +18,7 @@ void initialize_example_module(ModuleInitializationLevel p_level) {
 
 	GDREGISTER_CLASS(GDExample);
 	GDREGISTER_CLASS(TrafficLane);
+	GDREGISTER_CLASS(TrafficIntersection);
 	GDREGISTER_CLASS(TrafficNetwork);
 }
 
