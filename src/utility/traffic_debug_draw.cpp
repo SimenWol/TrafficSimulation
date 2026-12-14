@@ -40,7 +40,7 @@ Ref<ImmediateMesh> godot::build_network_debug_mesh(const RoadNetwork& p_network,
     mesh.instantiate();
 
     // surfaces with zero vertices cause errors
-    if (p_network.lanes.empty()) { return mesh; }
+    if (p_network.lanes.empty() && p_network.intersections.empty()) { return mesh; }
 
     const Vector3 up(0, 1, 0);
     const Vector3 lift(0, p_style.y_offset, 0);
