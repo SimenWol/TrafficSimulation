@@ -30,14 +30,14 @@ point_count = 7
 
 [sub_resource type="Curve3D" id="Curve3D_oshgy"]
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -34, 0, -28, 0, 0, 0, 0, 0, 0, -34, 0, 0),
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -34, 0, -28, 0, 0, 0, 0, 0, 0, -34, 0, -4),
 "tilts": PackedFloat32Array(0, 0)
 }
 point_count = 2
 
 [sub_resource type="Curve3D" id="Curve3D_ur565"]
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -28, 0, -30, 0, 0, 0, 0, 0, 0, 0, 0, -30),
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -28, 0, -30, 0, 0, 0, 0, 0, 0, -4, 0, -30),
 "tilts": PackedFloat32Array(0, 0)
 }
 point_count = 2
@@ -58,14 +58,14 @@ point_count = 2
 
 [sub_resource type="Curve3D" id="Curve3D_81xra"]
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -30, 0, 0, 0, 0, 0, 0, 0, 0, -30, 0, -28),
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -30, 0, -4, 0, 0, 0, 0, 0, 0, -30, 0, -28),
 "tilts": PackedFloat32Array(0, 0)
 }
 point_count = 2
 
 [sub_resource type="Curve3D" id="Curve3D_wxiy3"]
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, -34, 0, 0, 0, 0, 0, 0, -28, 0, -34),
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -4, 0, -34, 0, 0, 0, 0, 0, 0, -28, 0, -34),
 "tilts": PackedFloat32Array(0, 0)
 }
 point_count = 2

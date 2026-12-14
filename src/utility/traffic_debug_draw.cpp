@@ -100,7 +100,7 @@ Ref<ImmediateMesh> godot::build_network_debug_mesh(const RoadNetwork& p_network,
     }
     mesh->surface_end();
 
-    // Surface 1: centerlines
+    // Surface 1: centerlines + intersection radii
     mesh->surface_begin(Mesh::PRIMITIVE_LINES);
     for (const Lane& lane : p_network.lanes)
     {
@@ -111,6 +111,18 @@ Ref<ImmediateMesh> godot::build_network_debug_mesh(const RoadNetwork& p_network,
             vtx(mesh, c, lane.points[i + 1] + lift * 1.5f);
         }
     }
+    
+    for (const Intersection& isect : p_network.intersections)
+    {
+        const int seg = 48;
+        for (int i = 0; i < seg; i++)
+        {
+            const float a0 = Math_TAU * i / seg, a1 = Math_TAU * (i + 1) / seg;
+            vtx(mesh, Color(1, 1, 0, 1), isect.center + Vector3(std::cos(a0), 0, std::sin(a0)) * isect.radius + lift);
+            vtx(mesh, Color(1, 1, 0, 1), isect.center + Vector3(std::cos(a1), 0, std::sin(a1)) * isect.radius + lift);
+        }
+    }
+
     mesh->surface_end();
 
     return mesh;
