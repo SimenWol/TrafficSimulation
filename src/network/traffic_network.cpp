@@ -7,6 +7,9 @@
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/core/error_macros.hpp>
 #include <godot_cpp/variant/utility_functions.hpp>
+#include <godot_cpp/classes/base_material3d.hpp>
+#include <godot_cpp/classes/mesh_instance3d.hpp>
+#include <godot_cpp/classes/standard_material3d.hpp>
 
 #include "traffic_lane.h"
 
@@ -33,11 +36,21 @@ void TrafficNetwork::_bind_methods()
             "set_link_tolerance", "get_link_tolerance");
     ADD_PROPERTY(PropertyInfo(Variant::BOOL, "bake_now", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_EDITOR),
             "set_bake_now", "get_bake_now");
+
+    ClassDB::bind_method(D_METHOD("set_debug_draw", "value"), &TrafficNetwork::set_debug_draw);
+    ClassDB::bind_method(D_METHOD("get_debug_draw"), &TrafficNetwork::get_debug_draw);
+    ClassDB::bind_method(D_METHOD("set_debug_arrow_spacing", "value"), &TrafficNetwork::set_debug_arrow_spacing);
+    ClassDB::bind_method(D_METHOD("get_debug_arrow_spacing"), &TrafficNetwork::get_debug_arrow_spacing);
+
+    ADD_GROUP("Debug", "debug_");
+    ADD_PROPERTY(PropertyInfo(Variant::BOOL, "debug_draw"), "set_debug_draw", "get_debug_draw");
+    ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "debug_arrow_spacing", PROPERTY_HINT_RANGE, "1,20,0.5,suffix:m"),
+            "set_debug_arrow_spacing", "get_debug_arrow_spacing");
 }
 
 void TrafficNetwork::_ready()
 {
-    if (Engine::get_singleton()->is_editor_hint()) { return; }
+    if (Engine::get_singleton()->is_editor_hint() && !debug_draw) { return; }
     bake();
 }
 
@@ -80,6 +93,7 @@ void TrafficNetwork::bake()
         lane.id = (uint32_t)network.lanes.size();
         lane.speed_limit = node->get_speed_limit() / 3.6f;
         lane.width = node->get_lane_width();
+        lane.is_connector = node->get_is_connector();
 
         const int steps = std::max(1, (int)std::ceil(baked_len / sample_spacing));
         for (int i = 0; i <= steps; i++)
@@ -107,6 +121,55 @@ void TrafficNetwork::bake()
         links += l.successors.size();
     }
     UtilityFunctions::print("TrafficNetwork baked: ", (int64_t)network.lanes.size(), " lanes, ", (int64_t)links, " connections.");
+    rebuild_debug_mesh();
+}
+
+void TrafficNetwork::set_debug_draw(bool p_value)
+{
+    debug_draw = p_value;
+    if (is_inside_tree()) { rebuild_debug_mesh(); }
+}
+
+void TrafficNetwork::set_debug_arrow_spacing(float p_value)
+{
+    debug_arrow_spacing = p_value;
+    if (is_inside_tree()) { rebuild_debug_mesh(); }
+}
+
+void TrafficNetwork::rebuild_debug_mesh()
+{
+    // Look the node up by name instead of keeping a pointer. After a hot reload
+    // member variables reset but the vhild is still in the tree. This avoid duplicates.
+    MeshInstance3D* inst = Object::cast_to<MeshInstance3D>(get_node_or_null(NodePath("__TrafficDebug")));
+
+    if (!debug_draw)
+    {
+        if (inst) { inst->set_visible(false); }
+        return;
+    }
+
+    if (!inst)
+    {
+        inst = memnew(MeshInstance3D);
+        inst->set_name("__TrafficDebug");
+        add_child(inst); // no set_owner(): hidden in the scene dock and never saveed
+        inst->set_as_top_level(true); // ignore the parent's transform, mesh data is already in world space.
+        inst->set_cast_shadows_setting(GeometryInstance3D::SHADOW_CASTING_SETTING_OFF);
+
+        Ref<StandardMaterial3D> mat;
+        mat.instantiate();
+        mat->set_shading_mode(BaseMaterial3D::SHADING_MODE_UNSHADED);
+        mat->set_flag(BaseMaterial3D::FLAG_ALBEDO_FROM_VERTEX_COLOR, true);
+        mat->set_transparency(BaseMaterial3D::TRANSPARENCY_ALPHA);
+        mat->set_cull_mode(BaseMaterial3D::CULL_DISABLED);
+        inst->set_material_override(mat);
+    }
+
+    TrafficDebugStyle style;
+    style.arrow_spacing = debug_arrow_spacing;
+
+    inst->set_visible(true);
+    inst->set_mesh(build_network_debug_mesh(network, style));
 }
 
 } // namespace godot

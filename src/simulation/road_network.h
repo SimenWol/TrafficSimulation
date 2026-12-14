@@ -10,6 +10,7 @@ struct Lane
     float speed_limit = 10.0f; // m/s
     float width = 3.5f;
 
+    bool is_connector = false;
     std::vector<godot::Vector3> points;    // worldspace sampled polyline
     std::vector<float> cum_length;  // cum_length[i] = distance from start to points[i]
 

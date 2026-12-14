@@ -3,7 +3,9 @@
 #include <godot_cpp/classes/node3d.hpp>
 #include <vector>
 
+// TODO: maybe forward declare instead?
 #include "simulation/road_network.h"
+#include "utility/traffic_debug_draw.h"
 
 namespace godot
 {
@@ -18,6 +20,10 @@ class TrafficNetwork : public Node3D
     float sample_spacing = 1.0f; // metres between baked points
     float link_tolerance = 0.25f;
 
+    bool debug_draw = true;
+    float debug_arrow_spacing = 6.0f;
+    
+    void rebuild_debug_mesh();
     void collect_lanes(Node* p_node, std::vector<TrafficLane*>& r_out) const;
 
 protected:
@@ -36,6 +42,11 @@ public:
 
     void set_bake_now(bool p_value) { if (p_value) { bake(); } }
     inline bool get_bake_now() const { return false; }
+
+    void set_debug_draw(bool p_value);
+    inline bool get_debug_draw() const { return debug_draw; }
+    inline void set_debug_arrow_spacing(float p_value);
+    inline float get_debug_arrow_spacing() const { return debug_arrow_spacing; }
 };
 
 } // namespace godot

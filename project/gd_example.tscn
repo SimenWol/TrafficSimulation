@@ -2,24 +2,31 @@
 
 [sub_resource type="Curve3D" id="Curve3D_0ftet"]
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0),
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 0, 0),
 "tilts": PackedFloat32Array(0, 0)
 }
 point_count = 2
 
 [sub_resource type="Curve3D" id="Curve3D_yp3w7"]
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 5),
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 20, 0, 0, 0, 0, 0, 0, 0, 0, 20, 0, 20),
 "tilts": PackedFloat32Array(0, 0)
 }
 point_count = 2
 
 [sub_resource type="Curve3D" id="Curve3D_g5qv5"]
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, -5, 0, 1),
-"tilts": PackedFloat32Array(0, 0)
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 20, 0, 0, 0, 0, 0, 0, -20, 0, 20, 0, 0, 0, 0, 0, 0, -22.874392, 0, 2.2946746),
+"tilts": PackedFloat32Array(0, 0, 0)
 }
-point_count = 2
+point_count = 3
+
+[sub_resource type="Curve3D" id="Curve3D_vunb5"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 20, 0, 0, 0, 0, 0, 0, 0, 0, 20, 0, -10, 0, 0, 0, 0, 0, 0, 19.433348, -2.3841858e-07, -11.424467, 0, 0, 0, 0, 0, 0, 18.347662, 0, -12.628167, 0, 0, 0, 0, 0, 0, 16.667133, 0, -13.257435, 0, 0, 0, 0, 0, 0, 14.82133, -9.536743e-07, -13.576581, 0, 0, 0, 0, 0, 0, 0, 0, -13.5),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 7
 
 [node name="Node3D" type="Node3D" unique_id=200094238]
 
@@ -33,3 +40,6 @@ curve = SubResource("Curve3D_yp3w7")
 
 [node name="TrafficLane3" type="TrafficLane" parent="TrafficNetwork" unique_id=1222909319]
 curve = SubResource("Curve3D_g5qv5")
+
+[node name="TrafficLane4" type="TrafficLane" parent="TrafficNetwork" unique_id=1317326346]
+curve = SubResource("Curve3D_vunb5")
